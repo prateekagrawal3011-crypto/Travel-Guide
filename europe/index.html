@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Christmas Markets to Barcelona</title>
+<meta name="description" content="Solo winter itinerary — Berlin, Prague, Vienna, Budapest and Barcelona, 25 Dec 2026 to 6 Jan 2027: Christmas markets, New Year in Vienna, thermal baths, clubs, flights, a live to-book checklist and budget.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Figtree:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap">
+<style>
+  html,body{margin:0}
+  img{max-width:100%}
+  [hidden]{display:none!important}
+  /* Layout: single-column, five city sections on one scroll with a sticky city-jump bar; mono time rail down each day. Market-light amber over winter-midnight ink; a wine-red pop for New Year's Eve and anything urgent. */
+  :root{
+    --bg:#f3eee6; --surface:#fffdf8; --surface-2:#eae2d4;
+    --ink:#20242e; --muted:#5e6472; --line:#e1d9ca;
+    --amber:#bd7c16; --amber-soft:#dba034; --wine:#a62f48; --pine:#2f6b4f;
+    --glow:rgba(189,124,22,.12);
+    --ok:#2f6b4f; --soon:#a62f48;
+    --disp:"Spectral",Georgia,serif;
+    --body:"Figtree",system-ui,sans-serif;
+    --mono:"Space Mono",ui-monospace,monospace;
+  }
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+    --bg:#14161d; --surface:#1d2029; --surface-2:#262a36;
+    --ink:#efeae0; --muted:#9aa0b0; --line:#2d3240;
+    --amber:#eaa43a; --amber-soft:#ffc165; --wine:#e67088; --pine:#6fc096;
+    --glow:rgba(234,164,58,.15);
+    --ok:#6fc096; --soon:#e67088;
+    color-scheme:dark;
+  }}
+  :root[data-theme="dark"]{
+    --bg:#14161d; --surface:#1d2029; --surface-2:#262a36;
+    --ink:#efeae0; --muted:#9aa0b0; --line:#2d3240;
+    --amber:#eaa43a; --amber-soft:#ffc165; --wine:#e67088; --pine:#6fc096;
+    --glow:rgba(234,164,58,.15);
+    --ok:#6fc096; --soon:#e67088;
+    color-scheme:dark;
+  }
+
+  *{box-sizing:border-box}
+  body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.55;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);
+    background:var(--bg);z-index:30}
+  .wrap{width:100%;max-width:760px;margin:0 auto;
+    padding-left:max(18px,env(safe-area-inset-left,0px));
+    padding-right:max(18px,env(safe-area-inset-right,0px))}
+  h1,h2,h3{font-family:var(--disp);font-weight:500;text-wrap:balance;margin:0;letter-spacing:-.01em}
+  a{color:var(--amber)}
+  .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+  /* HERO */
+  .hero{background:radial-gradient(130% 92% at 50% -8%,var(--glow),transparent 60%),var(--bg)}
+  .hero .wrap{padding-block:32px 20px}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--amber);margin:0 0 12px}
+  .hero h1{font-size:clamp(38px,9.5vw,64px);line-height:1.02}
+  .hero h1 em{font-style:italic;color:var(--amber)}
+  .sub{color:var(--muted);font-size:15.5px;margin:14px 0 0;max-width:52ch}
+  .meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;font-size:13.5px}
+  .meta b{color:var(--ink);font-weight:600}.meta span{color:var(--muted)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .chip{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:500;
+    padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+  .chip .dot{width:7px;height:7px;border-radius:50%}
+  .chip.ok .dot{background:var(--ok)}.chip.soon .dot{background:var(--soon)}
+
+  /* ROUTE RIBBON */
+  .route{margin-top:22px;overflow-x:auto;scrollbar-width:none}
+  .route::-webkit-scrollbar{display:none}
+  .route ol{list-style:none;display:flex;gap:0;margin:0;padding:0;min-width:min-content}
+  .route li{flex:0 0 auto;display:flex;align-items:center;gap:0}
+  .route .city{display:flex;flex-direction:column;align-items:center;gap:2px;padding:0 4px}
+  .route .city .nm{font-family:var(--disp);font-size:15px;color:var(--ink)}
+  .route .city .dt{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+  .route .seg{width:26px;height:2px;background:var(--line);margin:0 2px;position:relative;top:-7px}
+
+  /* NAV */
+  nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;
+    background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;gap:3px;overflow-x:auto;padding-block:9px;scrollbar-width:none}
+  nav .wrap::-webkit-scrollbar{display:none}
+  nav a{flex:0 0 auto;text-decoration:none;color:var(--muted);font-size:13px;font-weight:600;
+    padding:7px 12px;border-radius:999px;white-space:nowrap}
+  nav a:hover{background:var(--surface-2);color:var(--ink)}
+
+  section{padding-block:34px 4px;scroll-margin-top:66px}
+  .shead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:2px}
+  .shead h2{font-size:clamp(26px,6.4vw,34px)}
+  .shead .tag{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+  .lede{color:var(--muted);font-size:14.5px;margin:6px 0 18px;max-width:60ch}
+
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:580px){.grid2{grid-template-columns:1fr}}
+
+  .kv{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;padding:6px 0}
+  .kv+.kv{border-top:1px dashed var(--line)}
+  .kv .k{color:var(--muted)}.kv .v{text-align:right;font-weight:500}
+  .note{font-size:13px;color:var(--muted);margin-top:12px;padding-left:14px;border-left:2px solid var(--amber)}
+  .note b{color:var(--ink)}
+
+  /* FLIGHTS */
+  .flight{display:grid;grid-template-columns:auto auto 1fr;gap:3px 12px;align-items:center}
+  .flight+.flight{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+  .flight .leg{grid-column:1/-1;font-family:var(--mono);font-size:11px;letter-spacing:.09em;
+    text-transform:uppercase;color:var(--amber)}
+  .flight .pt{font-family:var(--disp);font-size:20px;line-height:1}
+  .flight .arrow{color:var(--muted)}
+  .flight .when{grid-column:1/-1;font-size:12.5px;color:var(--muted);margin-top:2px}
+  .flight .when b{color:var(--ink);font-weight:600}
+
+  /* CITY HEADER + TIMELINE */
+  .cityhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .cityhead .idx{font-family:var(--mono);font-size:12px;color:var(--amber)}
+  .cityhead h2{font-size:clamp(28px,7vw,38px)}
+  .citymeta{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 4px}
+  .pill{font-family:var(--mono);font-size:11.5px;padding:4px 10px;border-radius:7px;background:var(--surface-2);color:var(--muted)}
+  .pill b{color:var(--ink);font-weight:400}
+  .stayline{font-size:13px;color:var(--muted);margin:4px 0 16px}
+  .stayline b{color:var(--ink);font-weight:600}
+
+  .day{margin-top:16px}
+  .daylabel{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--amber);margin-bottom:6px}
+  .tl{display:flex;flex-direction:column}
+  .stop{display:grid;grid-template-columns:52px 1fr;gap:15px;padding:11px 0}
+  .stop+.stop{border-top:1px solid var(--line)}
+  .stop .t{font-family:var(--mono);font-size:12.5px;color:var(--amber);padding-top:2px}
+  .stop .b{min-width:0}
+  .stop .ti{font-weight:600;font-size:14.5px}
+  .stop .de{font-size:13.5px;color:var(--muted);margin-top:2px}
+  .tag-night{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.05em;
+    color:var(--wine);border:1px solid color-mix(in srgb,var(--wine) 40%,transparent);
+    border-radius:5px;padding:1px 6px;margin-left:7px;vertical-align:1px}
+  .tag-move{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 42%,transparent)}
+  .stop.sleep .t,.stop.sleep .ti{color:var(--muted)}
+
+  /* CHECKLIST */
+  .check{list-style:none;padding:0;margin:0}
+  .check li{margin:0}
+  .check label{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start;
+    padding:12px 2px;cursor:pointer;border-bottom:1px solid var(--line)}
+  .check input{appearance:none;width:20px;height:20px;margin:1px 0 0;border:2px solid var(--muted);
+    border-radius:6px;cursor:pointer;flex:0 0 auto;position:relative;background:transparent}
+  .check input:checked{background:var(--amber);border-color:var(--amber)}
+  .check input:checked::after{content:"";position:absolute;left:5px;top:1px;width:6px;height:11px;
+    border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(43deg)}
+  .check input:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+  .check .ct{font-size:14.5px}
+  .check input:checked + .ct{color:var(--muted);text-decoration:line-through}
+  .check .ct b{font-weight:600}
+  .by{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.03em;
+    padding:1px 7px;border-radius:5px;margin-left:4px;white-space:nowrap;
+    background:var(--surface-2);color:var(--muted)}
+  .by.soon{background:color-mix(in srgb,var(--wine) 16%,var(--surface));color:var(--wine);
+    border:1px solid color-mix(in srgb,var(--wine) 32%,transparent)}
+
+  /* BUDGET */
+  .bud .r{display:flex;justify-content:space-between;gap:12px;padding:9px 0;font-size:14px;border-bottom:1px dashed var(--line)}
+  .bud .r .lab{color:var(--muted)}.bud .r .lab b{color:var(--ink);font-weight:600}
+  .bud .r .amt{font-family:var(--mono);font-weight:700}
+  .bud .r .amt .pd{font-family:var(--body);font-weight:500;font-size:11px;color:var(--pine);margin-left:6px}
+  .bud .tot{display:flex;justify-content:space-between;gap:12px;padding-top:12px;margin-top:4px;
+    font-family:var(--disp);font-size:20px;color:var(--amber)}
+
+  .docs{display:flex;flex-direction:column;gap:9px;margin-top:4px}
+  .docs a{display:flex;gap:10px;align-items:baseline;text-decoration:none;font-size:14px;
+    padding:11px 14px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink)}
+  .docs a:hover{border-color:var(--amber)}
+  .docs a .lbl{font-weight:600}.docs a .ds{color:var(--muted);font-size:12.5px}
+  .docs a .go{margin-left:auto;color:var(--amber);font-family:var(--mono);font-size:12px}
+
+  footer{padding-block:28px 40px;color:var(--muted);font-size:12.5px;text-align:center}
+  .toggle{position:absolute;top:env(safe-area-inset-top,0px);right:max(16px,env(safe-area-inset-right,0px));
+    margin-top:14px;background:var(--surface);border:1px solid var(--line);color:var(--ink);
+    border-radius:999px;width:38px;height:38px;cursor:pointer;font-size:16px;z-index:25}
+  .toggle:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<button class="toggle" id="themeBtn" aria-label="Toggle light or dark">◑</button>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Solo · 25 Dec 2026 – 6 Jan 2027</p>
+    <h1>Christmas markets<br>to <em>Barcelona</em></h1>
+    <p class="sub">Five cities across the holidays — Berlin's techno and glühwein, the WeRoad run through Prague, Vienna and Budapest, New Year's at Stephansplatz, and a warm landing in Barcelona.</p>
+    <div class="meta">
+      <span><b>13 days</b></span>
+      <span>·&nbsp; 5 cities</span>
+      <span>·&nbsp; Schengen type C, <b>multiple entry</b></span>
+    </div>
+    <div class="chips">
+      <span class="chip ok"><span class="dot"></span>Visa issued</span>
+      <span class="chip ok"><span class="dot"></span>Flights booked</span>
+      <span class="chip ok"><span class="dot"></span>WeRoad paid</span>
+      <span class="chip ok"><span class="dot"></span>Insurance</span>
+      <span class="chip soon"><span class="dot"></span>City bookings open</span>
+    </div>
+    <div class="route" aria-label="Route">
+      <ol>
+        <li><span class="city"><span class="nm">Berlin</span><span class="dt">25–28 Dec</span></span></li>
+        <li><span class="seg"></span></li>
+        <li><span class="city"><span class="nm">Prague</span><span class="dt">28–30 Dec</span></span></li>
+        <li><span class="seg"></span></li>
+        <li><span class="city"><span class="nm">Vienna</span><span class="dt">30 Dec–1 Jan</span></span></li>
+        <li><span class="seg"></span></li>
+        <li><span class="city"><span class="nm">Budapest</span><span class="dt">1–3 Jan</span></span></li>
+        <li><span class="seg"></span></li>
+        <li><span class="city"><span class="nm">Barcelona</span><span class="dt">3–5 Jan</span></span></li>
+      </ol>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="wrap">
+    <a href="#overview">Overview</a>
+    <a href="#berlin">Berlin</a>
+    <a href="#prague">Prague</a>
+    <a href="#vienna">Vienna</a>
+    <a href="#budapest">Budapest</a>
+    <a href="#barcelona">Barcelona</a>
+    <a href="#tobook">To book</a>
+    <a href="#budget">Budget</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- OVERVIEW -->
+  <section id="overview">
+    <div class="shead"><h2>At a glance</h2><span class="tag">Fixed bookings</span></div>
+    <div class="grid2">
+      <div class="card">
+        <div class="flight">
+          <span class="leg">Mumbai → Berlin · via Istanbul</span>
+          <span class="pt mono">07:00</span><span class="arrow">→</span><span class="pt mono">13:35</span>
+          <span class="when"><b>Thu 25 Dec</b> · BOM → IST → BER · Turkish Airlines TK 721 / 1725</span>
+        </div>
+        <div class="flight">
+          <span class="leg">Barcelona → Mumbai · via Istanbul</span>
+          <span class="pt mono">12:20</span><span class="arrow">→</span><span class="pt mono">05:20</span>
+          <span class="when"><b>Mon 5 Jan</b> → lands <b>Tue 6, 05:20</b> · BCN → IST → BOM · TK 1854 / 720</span>
+        </div>
+        <p class="note">PNR <b>VCLTUV</b> (MakeMyTrip NN2AOXRQ95579152352). Online check-in opens <b>23 Dec</b>. Aerobús from Barcelona by 09:45 on the 5th for the 12:20.</p>
+      </div>
+
+      <div class="card">
+        <div class="kv"><span class="k">WeRoad tour</span><span class="v">Prague · Vienna · Budapest</span></div>
+        <div class="kv"><span class="k">Dates</span><span class="v">28 Dec – 3 Jan</span></div>
+        <div class="kv"><span class="k">Paid</span><span class="v">€1,073 · WE2026-AIW39CQX</span></div>
+        <div class="kv"><span class="k">Included</span><span class="v">Hotels, trains, breakfasts</span></div>
+        <div class="kv"><span class="k">Visa</span><span class="v">Germany type C · to 20 Jan</span></div>
+        <div class="kv"><span class="k">Insurance</span><span class="v">Tata AIG · unlimited medical</span></div>
+        <p class="note">WeRoad hotels: <b>Amedia Express</b> Prague, <b>A&amp;O Wien Hauptbahnhof</b>, <b>Thomas Hotel</b> Budapest — shared rooms. The Prague/Vienna/Budapest holds you placed yourself are already cancelled.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BERLIN -->
+  <section id="berlin">
+    <div class="cityhead"><span class="idx">01</span><h2>Berlin</h2></div>
+    <div class="citymeta"><span class="pill"><b>Thu 25 – Mon 28 Dec</b></span><span class="pill">3 nights</span><span class="pill">self-run</span></div>
+    <p class="stayline">Stay: <b>Flottwell</b> on free-cancel hold — switch to <b>Michelberger</b> (Friedrichshain, closer to the clubs) and cancel Flottwell once booked.</p>
+
+    <div class="day">
+      <div class="daylabel">Thu 25 · land &amp; glühwein</div>
+      <div class="tl">
+        <div class="stop"><div class="t">13:35</div><div class="b"><div class="ti">Land BER</div><div class="de">Train into the city, drop bags. Passport + visa at immigration.</div></div></div>
+        <div class="stop"><div class="t">PM</div><div class="b"><div class="ti">Mitte on foot</div><div class="de">Potsdamer Platz, Brandenburg Gate, then the Gendarmenmarkt Christmas market for the first glühwein.</div></div></div>
+        <div class="stop"><div class="t">20:00</div><div class="b"><div class="ti">Christmas dinner</div><div class="de">Lode &amp; Stijn or Katz Orange — reserve ahead, the 25th books out.</div></div></div>
+        <div class="stop"><div class="t">late</div><div class="b"><div class="ti">Marathon night<span class="tag-night">club</span></div><div class="de">Berghain or Sisyphos — the long one. Pace the first night.</div></div></div>
+      </div>
+    </div>
+    <div class="day">
+      <div class="daylabel">Fri 26 · wall &amp; east side</div>
+      <div class="tl">
+        <div class="stop"><div class="t">AM</div><div class="b"><div class="ti">Museum Island</div><div class="de">Pergamon/Neues if open over the holiday, or the island itself.</div></div></div>
+        <div class="stop"><div class="t">PM</div><div class="b"><div class="ti">East Side Gallery + Friedrichshain</div><div class="de">The painted wall, then the neighbourhood you're sleeping in — bars, döner, record shops.</div></div></div>
+        <div class="stop"><div class="t">late</div><div class="b"><div class="ti">Big night<span class="tag-night">club</span></div><div class="de">RSO, Sisyphos or Kater Blau.</div></div></div>
+      </div>
+    </div>
+    <div class="day">
+      <div class="daylabel">Sat 27 · dome &amp; spa</div>
+      <div class="tl">
+        <div class="stop"><div class="t">slot</div><div class="b"><div class="ti">Reichstag dome</div><div class="de">Free but timed — register the slot in advance (see To book).</div></div></div>
+        <div class="stop"><div class="t">PM</div><div class="b"><div class="ti">Mauerpark + Charlottenburg market</div><div class="de">Flea-market wander, then the palace Christmas market.</div></div></div>
+        <div class="stop"><div class="t">eve</div><div class="b"><div class="ti">Vabali spa</div><div class="de">Balinese-style thermal baths — reset before the travel day. Early night.</div></div></div>
+      </div>
+    </div>
+    <div class="day">
+      <div class="daylabel">Mon 28 · to Prague</div>
+      <div class="tl">
+        <div class="stop"><div class="t">10:16</div><div class="b"><div class="ti">EC train Berlin → Prague<span class="tag-night tag-move">train</span></div><div class="de">Direct EuroCity, ~10:16–14:30. Book the Sparpreis on bahn.de (see To book).</div></div></div>
+        <div class="stop sleep"><div class="t">18:00</div><div class="b"><div class="ti">WeRoad welcome</div><div class="de">Meet the group and coordinator in Prague. The tour takes over from here.</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRAGUE -->
+  <section id="prague">
+    <div class="cityhead"><span class="idx">02</span><h2>Prague</h2></div>
+    <div class="citymeta"><span class="pill"><b>Mon 28 – Wed 30 Dec</b></span><span class="pill">2 nights</span><span class="pill">WeRoad</span></div>
+    <p class="stayline">Stay: <b>Amedia Express</b> (WeRoad, breakfast, shared room).</p>
+    <div class="day">
+      <div class="daylabel">Mon 28 · evening</div>
+      <div class="tl">
+        <div class="stop"><div class="t">18:00</div><div class="b"><div class="ti">Group meet</div><div class="de">Welcome with the coordinator; first evening with the group.</div></div></div>
+      </div>
+    </div>
+    <div class="day">
+      <div class="daylabel">Tue 29 · the city with the group</div>
+      <div class="tl">
+        <div class="stop"><div class="t">day</div><div class="b"><div class="ti">Old Town, Castle, Charles Bridge</div><div class="de">Astronomical Clock, the castle complex, the bridge at low winter light; the Old Town Square market.</div></div></div>
+        <div class="stop"><div class="t">eve</div><div class="b"><div class="ti">Pub evening<span class="tag-night">drinks</span></div><div class="de">Czech beer halls with the group.</div></div></div>
+      </div>
+    </div>
+    <div class="day">
+      <div class="daylabel">Wed 30 · to Vienna</div>
+      <div class="tl">
+        <div class="stop sleep"><div class="t">AM</div><div class="b"><div class="ti">Train to Vienna<span class="tag-night tag-move">train</span></div><div class="de">With the group; included in the tour.</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIENNA -->
+  <section id="vienna">
+    <div class="cityhead"><span class="idx">03</span><h2>Vienna</h2></div>
+    <div class="citymeta"><span class="pill"><b>Wed 30 Dec – Thu 1 Jan</b></span><span class="pill">2 nights</span><span class="pill">WeRoad</span><span class="pill">New Year's Eve</span></div>
+    <p class="stayline">Stay: <b>A&amp;O Wien Hauptbahnhof</b> (WeRoad, breakfast, shared room).</p>
+    <div class="day">
+      <div class="daylabel">Wed 30 · arrive</div>
+      <div class="tl">
+        <div class="stop"><div class="t">PM</div><div class="b"><div class="ti">Rathausplatz market</div><div class="de">The grand City Hall Christmas market.</div></div></div>
+        <div class="stop"><div class="t">eve</div><div class="b"><div class="ti">A coffeehouse</div><div class="de">Café Central or Sacher — melange and a slice, the Viennese ritual.</div></div></div>
+      </div>
+    </div>
+    <div class="day">
+      <div class="daylabel">Thu 31 · palaces &amp; midnight</div>
+      <div class="tl">
+        <div class="stop"><div class="t">day</div><div class="b"><div class="ti">Schönbrunn / Belvedere</div><div class="de">One palace is enough in winter — Schönbrunn's grounds, or the Belvedere for Klimt's "The Kiss".</div></div></div>
+        <div class="stop"><div class="t">eve</div><div class="b"><div class="ti">Silvesterpfad<span class="tag-night">NYE</span></div><div class="de">The New Year's Eve trail through the old town — stages, punch stands, crowds.</div></div></div>
+        <div class="stop"><div class="t">00:00</div><div class="b"><div class="ti">Midnight at Stephansplatz<span class="tag-night">NYE</span></div><div class="de">Pummerin bell, the Danube waltz, fireworks. Book NYE dinner beforehand if you want a table.</div></div></div>
+      </div>
+    </div>
+    <div class="day">
+      <div class="daylabel">Fri 1 Jan · to Budapest</div>
+      <div class="tl">
+        <div class="stop sleep"><div class="t">AM</div><div class="b"><div class="ti">Train to Budapest<span class="tag-night tag-move">train</span></div><div class="de">With the group; included.</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUDAPEST -->
+  <section id="budapest">
+    <div class="cityhead"><span class="idx">04</span><h2>Budapest</h2></div>
+    <div class="citymeta"><span class="pill"><b>Thu 1 – Sat 3 Jan</b></span><span class="pill">2 nights</span><span class="pill">WeRoad</span></div>
+    <p class="stayline">Stay: <b>Thomas Hotel</b> (WeRoad, breakfast, shared room).</p>
+    <div class="day">
+      <div class="daylabel">Fri 1 Jan · arrive, Danube lights</div>
+      <div class="tl">
+        <div class="stop"><div class="t">PM</div><div class="b"><div class="ti">Vörösmarty market</div><div class="de">The main Christmas market on the Pest side.</div></div></div>
+        <div class="stop"><div class="t">eve</div><div class="b"><div class="ti">Danube at night</div><div class="de">Parliament and the Chain Bridge lit; walk the embankment.</div></div></div>
+        <div class="stop"><div class="t">late</div><div class="b"><div class="ti">Ruin bars<span class="tag-night">drinks</span></div><div class="de">Szimpla Kert and the Jewish-quarter ruin-bar circuit.</div></div></div>
+      </div>
+    </div>
+    <div class="day">
+      <div class="daylabel">Sat 2 · baths &amp; the Sparty</div>
+      <div class="tl">
+        <div class="stop"><div class="t">AM</div><div class="b"><div class="ti">Basilica market + Great Market Hall</div><div class="de">St Stephen's Basilica market, then the covered food hall for lángos and paprika.</div></div></div>
+        <div class="stop"><div class="t">PM</div><div class="b"><div class="ti">Széchenyi baths</div><div class="de">The grand thermal baths — the signature Budapest afternoon.</div></div></div>
+        <div class="stop"><div class="t">late</div><div class="b"><div class="ti">Sparty or Instant-Fogas<span class="tag-night">club</span></div><div class="de">The bath party at Széchenyi, or the mega ruin-club. Buy the Sparty ticket ahead.</div></div></div>
+      </div>
+    </div>
+    <div class="day">
+      <div class="daylabel">Sat 3 · fly to Barcelona</div>
+      <div class="tl">
+        <div class="stop sleep"><div class="t">AM</div><div class="b"><div class="ti">Morning flight BUD → BCN<span class="tag-night tag-move">fly</span></div><div class="de">The tour ends here — book your own flight (Ryanair / Wizz / Vueling). This is where you leave the group.</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BARCELONA -->
+  <section id="barcelona">
+    <div class="cityhead"><span class="idx">05</span><h2>Barcelona</h2></div>
+    <div class="citymeta"><span class="pill"><b>Sat 3 – Mon 5 Jan</b></span><span class="pill">2 nights</span><span class="pill">self-run</span></div>
+    <p class="stayline">Stay: <b>Four Points by Sheraton Barcelona Diagonal</b> (free-cancel hold — confirm it).</p>
+    <div class="day">
+      <div class="daylabel">Sat 3 · land &amp; the old city</div>
+      <div class="tl">
+        <div class="stop"><div class="t">midday</div><div class="b"><div class="ti">Arrive BCN</div><div class="de">Aerobús or train in, check in, shed the winter coat — it's milder here.</div></div></div>
+        <div class="stop"><div class="t">PM</div><div class="b"><div class="ti">Gothic Quarter + Barceloneta</div><div class="de">Medieval lanes, then the seafront and the beach boardwalk.</div></div></div>
+        <div class="stop"><div class="t">eve</div><div class="b"><div class="ti">El Born tapas<span class="tag-night">food</span></div><div class="de">Vermouth and tapas-crawl through El Born.</div></div></div>
+      </div>
+    </div>
+    <div class="day">
+      <div class="daylabel">Sun 4 · Gaudí &amp; sunset</div>
+      <div class="tl">
+        <div class="stop"><div class="t">timed</div><div class="b"><div class="ti">Sagrada Família</div><div class="de">Book the timed ticket well ahead — it sells out. Tower slot if you want the climb.</div></div></div>
+        <div class="stop"><div class="t">timed</div><div class="b"><div class="ti">Park Güell</div><div class="de">Also timed-entry — pair it with the Sagrada tickets in one booking session.</div></div></div>
+        <div class="stop"><div class="t">PM</div><div class="b"><div class="ti">Passeig de Gràcia</div><div class="de">Casa Batlló and La Pedrera from the street; the shopping avenue.</div></div></div>
+        <div class="stop"><div class="t">dusk</div><div class="b"><div class="ti">Bunkers del Carmel</div><div class="de">The city's best sunset viewpoint, 360° over Barcelona.</div></div></div>
+        <div class="stop"><div class="t">late</div><div class="b"><div class="ti">Nasty Mondays at Apolo<span class="tag-night">club</span></div><div class="de">Sala Apolo's famous Monday-eve indie/rock night.</div></div></div>
+      </div>
+    </div>
+    <div class="day">
+      <div class="daylabel">Mon 5 · fly home</div>
+      <div class="tl">
+        <div class="stop sleep"><div class="t">09:45</div><div class="b"><div class="ti">Aerobús to BCN<span class="tag-night tag-move">fly</span></div><div class="de">Leave the hotel for the 12:20 flight → IST → Mumbai, landing Tue 6 Jan 05:20.</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TO BOOK -->
+  <section id="tobook">
+    <div class="shead"><h2>Still to book</h2><span class="tag">Deadlines live</span></div>
+    <p class="lede">The last open items, newest deadline first. Tap to tick off — saved on this device.</p>
+    <ul class="check" id="checklist">
+      <li><label><input type="checkbox" id="e1"><span class="ct"><b>Sparty ticket</b> for 2 Jan at Széchenyi — buy online. <span class="by soon">~15 Dec</span></span></label></li>
+      <li><label><input type="checkbox" id="e2"><span class="ct"><b>Forex card + €300 cash</b> loaded and in hand. <span class="by soon">by 20 Dec</span></span></label></li>
+      <li><label><input type="checkbox" id="e3"><span class="ct"><b>Turkish Airlines online check-in</b> — opens 23 Dec, do it for seats. <span class="by soon">23 Dec</span></span></label></li>
+      <li><label><input type="checkbox" id="e4"><span class="ct"><b>Berlin hotel — book Michelberger</b>, then cancel the Flottwell hold. <span class="by">book now</span></span></label></li>
+      <li><label><input type="checkbox" id="e5"><span class="ct"><b>BUD → BCN flight, 3 Jan morning</b> (Ryanair / Wizz / Vueling) — fares rise daily. <span class="by">book now</span></span></label></li>
+      <li><label><input type="checkbox" id="e6"><span class="ct"><b>Berlin → Prague EC train, 28 Dec</b> — Sparpreis on bahn.de. <span class="by">book now</span></span></label></li>
+      <li><label><input type="checkbox" id="e7"><span class="ct"><b>Sagrada Família + Park Güell, 4 Jan</b> — timed tickets, they sell out. <span class="by">book now</span></span></label></li>
+      <li><label><input type="checkbox" id="e8"><span class="ct"><b>Reichstag dome slot, 27 Dec</b> — free timed registration. <span class="by">book now</span></span></label></li>
+      <li><label><input type="checkbox" id="e9"><span class="ct"><b>Christmas Day dinner, Berlin</b> — Lode &amp; Stijn or Katz Orange. <span class="by">reserve</span></span></label></li>
+      <li><label><input type="checkbox" id="e10"><span class="ct"><b>NYE dinner, Vienna</b> — if you want a table before Stephansplatz. <span class="by">reserve</span></span></label></li>
+      <li><label><input type="checkbox" id="e11"><span class="ct"><b>Confirm Four Points Barcelona</b> — turn the hold into a booking. <span class="by">confirm</span></span></label></li>
+    </ul>
+  </section>
+
+  <!-- BUDGET -->
+  <section id="budget">
+    <div class="shead"><h2>Budget</h2><span class="tag">All in, solo</span></div>
+    <div class="card bud">
+      <div class="r"><span class="lab"><b>WeRoad tour</b> · hotels, trains, breakfasts</span><span class="amt">₹1,03,000<span class="pd">paid</span></span></div>
+      <div class="r"><span class="lab"><b>Turkish Airlines</b> · BOM–BER / BCN–BOM</span><span class="amt">₹95,000<span class="pd">paid</span></span></div>
+      <div class="r"><span class="lab"><b>Berlin ×3 + Barcelona ×2</b> hotels</span><span class="amt">₹45–55,000</span></div>
+      <div class="r"><span class="lab"><b>Food, markets &amp; glühwein</b></span><span class="amt">₹30,000</span></div>
+      <div class="r"><span class="lab"><b>Nights out</b> · clubs, NYE, Sparty, Apolo</span><span class="amt">₹20,000</span></div>
+      <div class="r"><span class="lab"><b>BUD → BCN flight</b></span><span class="amt">₹8–12,000</span></div>
+      <div class="r"><span class="lab"><b>Baths, Sagrada, Reichstag, trains, misc</b></span><span class="amt">₹15,000</span></div>
+      <div class="tot"><span>Approx. all-in</span><span>~₹3.25 lakh</span></div>
+    </div>
+    <p class="note">The two biggest lines — the tour and the flights, ~₹2L — are already paid. What's left to spend is the two self-run cities, food, and the nights out.</p>
+
+    <h3 style="font-size:19px;margin:26px 0 6px">Documents</h3>
+    <div class="docs">
+      <a href="https://claude.ai/artifact/1jjsBoNM9YFY4YuCik92oZ" target="_blank" rel="noopener"><span><span class="lbl">Prague–Vienna–Budapest detail</span><br><span class="ds">The WeRoad middle, in depth</span></span><span class="go">open →</span></a>
+      <a href="https://claude.ai/artifact/EZAFvE6RQcXQC9ubnDc2UC" target="_blank" rel="noopener"><span><span class="lbl">Visa file</span><br><span class="ds">Archive — sticker 073982533, passport ZA154461</span></span><span class="go">open →</span></a>
+    </div>
+    <p class="note" style="margin-top:14px">Local originals: <b>~/Documents/Europe Trip/Visa Docs</b> (01–20: VIDEX, declarations, cover letter, itinerary PDF, hotels, flights, insurance, pay slips, NOC, bank statement, ITR-V, VFS receipt).</p>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  Berlin · Prague · Vienna · Budapest · Barcelona · 25 Dec 2026 – 6 Jan 2027 · solo
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement, KEY="europe-theme";
+  function sys(){return window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}
+  try{var s=localStorage.getItem(KEY);if(s==="dark"||s==="light")root.setAttribute("data-theme",s);}catch(e){}
+  document.getElementById("themeBtn").addEventListener("click",function(){
+    var cur=root.getAttribute("data-theme")||sys();
+    var next=cur==="dark"?"light":"dark";
+    root.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  });
+  document.querySelectorAll("#checklist input[type=checkbox]").forEach(function(b){
+    try{if(localStorage.getItem("eu-"+b.id)==="1")b.checked=true;}catch(e){}
+    b.addEventListener("change",function(){
+      try{localStorage.setItem("eu-"+b.id,b.checked?"1":"0");}catch(e){}
+    });
+  });
+})();
+</script>
+</body>
+</html>
