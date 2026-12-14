@@ -458,7 +458,16 @@
       <a href="https://claude.ai/artifact/1jjsBoNM9YFY4YuCik92oZ" target="_blank" rel="noopener"><span><span class="lbl">Prague–Vienna–Budapest detail</span><br><span class="ds">The WeRoad middle, in depth</span></span><span class="go">open →</span></a>
       <a href="https://claude.ai/artifact/EZAFvE6RQcXQC9ubnDc2UC" target="_blank" rel="noopener"><span><span class="lbl">Visa file</span><br><span class="ds">Archive — sticker 073982533, passport ZA154461</span></span><span class="go">open →</span></a>
     </div>
-    <p class="note" style="margin-top:14px">Local originals: <b>~/Documents/Europe Trip/Visa Docs</b> (01–20: VIDEX, declarations, cover letter, itinerary PDF, hotels, flights, insurance, pay slips, NOC, bank statement, ITR-V, VFS receipt).</p>
+    <div class="card" style="margin-top:12px;display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <div style="min-width:0">
+          <div style="font-weight:600;font-size:14px">Visa docs — local folder</div>
+          <div class="mono" id="docpath" style="font-size:12px;color:var(--muted);word-break:break-all">~/Documents/Europe Trip/Visa Docs</div>
+        </div>
+        <button type="button" id="copyPath" style="margin-left:auto;font-family:var(--body);font-size:12.5px;font-weight:600;cursor:pointer;background:var(--amber);color:#1a1205;border:none;border-radius:999px;padding:8px 14px">Copy path</button>
+      </div>
+      <div style="font-size:12.5px;color:var(--muted)">A website can’t open a folder on your Mac. Copy the path, then in Finder press <b style="color:var(--ink)">⌘⇧G</b> (Go to Folder) and paste. The digital copies are in the private Visa file linked above. Holds 01–20: VIDEX, declarations, cover letter, itinerary PDF, hotels, flights, insurance, pay slips, NOC, bank statement, ITR-V, VFS receipt.</div>
+    </div>
   </section>
 
 </main>
@@ -484,6 +493,13 @@
       try{localStorage.setItem("eu-"+b.id,b.checked?"1":"0");}catch(e){}
     });
   });
+  var cp=document.getElementById("copyPath");
+  if(cp){cp.addEventListener("click",function(){
+    var p=(document.getElementById("docpath")||{}).textContent;p=(p||"").trim();
+    var done=function(){var o=cp.textContent;cp.textContent="Copied \u2713";setTimeout(function(){cp.textContent=o;},1500);};
+    var fb=function(){try{var ta=document.createElement("textarea");ta.value=p;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();document.execCommand("copy");document.body.removeChild(ta);done();}catch(e){}};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(p).then(done).catch(fb);}else{fb();}
+  });}
 })();
 </script>
 </body>
