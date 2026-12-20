@@ -111,6 +111,7 @@
   .rec-tag.book{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 42%,transparent)}
   .rec-tag.night{color:var(--wine);border-color:color-mix(in srgb,var(--wine) 42%,transparent)}
   .rec-tag.star{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 42%,transparent);background:color-mix(in srgb,var(--amber) 12%,transparent)}
+  .rec-tag.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 42%,transparent);background:color-mix(in srgb,var(--ok) 12%,transparent)}
   .rec-d{font-size:13px;color:var(--muted);margin-top:2px}
   .rec-d b{color:var(--ink);font-weight:600}
 
@@ -171,6 +172,7 @@
   .check .ct b{font-weight:600}
   .by{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.03em;padding:1px 7px;border-radius:5px;margin-left:4px;white-space:nowrap;background:var(--surface-2);color:var(--muted)}
   .by.soon{background:color-mix(in srgb,var(--wine) 16%,var(--surface));color:var(--wine);border:1px solid color-mix(in srgb,var(--wine) 32%,transparent)}
+  .by.ok{background:color-mix(in srgb,var(--ok) 16%,var(--surface));color:var(--ok);border:1px solid color-mix(in srgb,var(--ok) 32%,transparent)}
 
   /* BUDGET + DOCS */
   .bud .r{display:flex;justify-content:space-between;gap:12px;padding:9px 0;font-size:14px;border-bottom:1px dashed var(--line)}
@@ -280,6 +282,7 @@
       <div class="block party">
         <div class="block-h">Party</div>
         <p class="block-note">The whole reason to front-load Berlin. Go late (2–4am), carry cash, keep your phone away inside.</p>
+        <div class="rec"><div class="rec-top"><span class="rec-n">Club Culture: 3 iconic clubs in one night</span><span class="rec-tag ok">booked · Sat 26, 21:00</span></div><div class="rec-d">Guided crawl — 2 bars &amp; 2 clubs, built to socialise solo. GetYourGuide, in Apple Wallet. Roll on to Berghain / Sisyphos after if you've still got legs.</div></div>
         <div class="rec"><div class="rec-top"><span class="rec-n">Berghain / Panorama Bar</span><span class="rec-tag night">Sat, the big one</span></div><div class="rec-d">The techno temple. Dress black, stay calm and quiet at the door, go solo or in twos, phone camera gets taped. Downstairs techno, Panorama Bar house.</div></div>
         <div class="rec"><div class="rec-top"><span class="rec-n">Sisyphos</span><span class="rec-tag night">Fri–Mon</span></div><div class="rec-d">Festival-style compound in Rummelsburg — multiple floors, outdoor stage, easier door than Berghain. The safe bet for a guaranteed great night.</div></div>
         <div class="rec"><div class="rec-top"><span class="rec-n">Tresor</span></div><div class="rec-d">Hard techno in a former power station — Detroit-Berlin lineage, the underground pick.</div></div>
@@ -300,7 +303,7 @@
         <div class="block-h">Do · bookable</div>
         <div class="rec"><div class="rec-top"><span class="rec-n">Reichstag dome</span><span class="rec-tag book">free, timed</span></div><div class="rec-d">Register the timed slot in advance (see Prep). Glass dome over the city.</div></div>
         <div class="rec"><div class="rec-top"><span class="rec-n">Street-art &amp; alternative tour</span><span class="rec-tag book">GetYourGuide</span></div><div class="rec-d">Kreuzberg / Friedrichshain murals and squats — matches the trip's energy.</div></div>
-        <div class="rec"><div class="rec-top"><span class="rec-n">Cold War &amp; Third Reich walk</span><span class="rec-tag book">GetYourGuide</span></div><div class="rec-d">Wall history, bunker sites, Checkpoint Charlie done properly.</div></div>
+        <div class="rec"><div class="rec-top"><span class="rec-n">Third Reich &amp; Cold War walk</span><span class="rec-tag ok">booked · Sat 26, 12:00</span></div><div class="rec-d">2-hr guided walk (English) — wall history, bunker sites, Checkpoint Charlie. GetYourGuide, in Apple Wallet.</div></div>
         <div class="rec"><div class="rec-top"><span class="rec-n">Vabali Spa</span><span class="rec-tag book">book ahead</span></div><div class="rec-d">Balinese-style thermal baths — the Sunday recovery before the travel day.</div></div>
       </div>
 
@@ -314,9 +317,10 @@
         </div>
         <div class="dline">Sat 26 · wall &amp; the big night</div>
         <div class="tl">
-          <div class="stop"><div class="t">day</div><div class="b"><div class="ti">Museum Island + East Side Gallery</div></div></div>
-          <div class="stop"><div class="t">nap</div><div class="b"><div class="ti">Rest before the club</div></div></div>
-          <div class="stop"><div class="t">late</div><div class="b"><div class="ti">Berghain / Sisyphos</div><div class="de">Go 2–4am.</div></div></div>
+          <div class="stop"><div class="t">12:00</div><div class="b"><div class="ti">Third Reich &amp; Cold War walk<span class="mv">booked</span></div><div class="de">2-hr guided walk. Checkpoint Charlie, bunker &amp; wall sites.</div></div></div>
+          <div class="stop"><div class="t">PM</div><div class="b"><div class="ti">Museum Island + East Side Gallery</div><div class="de">Then rest / eat before the night.</div></div></div>
+          <div class="stop"><div class="t">21:00</div><div class="b"><div class="ti">Club Culture — 3 clubs crawl<span class="mv">booked</span></div><div class="de">2 bars + 2 clubs, guided.</div></div></div>
+          <div class="stop"><div class="t">late</div><div class="b"><div class="ti">Berghain / Sisyphos</div><div class="de">Roll on after the crawl, 2–4am.</div></div></div>
         </div>
         <div class="dline">Sun 27 · dome &amp; spa</div>
         <div class="tl">
@@ -326,7 +330,7 @@
         </div>
         <div class="dline">Mon 28 · to Prague</div>
         <div class="tl">
-          <div class="stop"><div class="t">10:16</div><div class="b"><div class="ti">EC train → Prague<span class="mv">train</span></div><div class="de">~10:16–14:30. 18:00 WeRoad welcome.</div></div></div>
+          <div class="stop"><div class="t">11:00</div><div class="b"><div class="ti">RegioJet → Prague<span class="mv">bus · booked</span></div><div class="de">Berlin ZOB am Funkturm 11:00 → Prague ÚAN Florenc 15:30 (seat 37). Comfortable buffer before the 18:00 WeRoad welcome.</div></div></div>
         </div>
       </div>
     </div>
@@ -508,7 +512,7 @@
           <li><label><input type="checkbox" id="e3"><span class="ct"><b>Turkish online check-in</b> for seats. <span class="by soon">23 Dec</span></span></label></li>
           <li><label><input type="checkbox" id="e4"><span class="ct"><b>Berlin hotel — book Michelberger</b>, then cancel Flottwell. <span class="by">book now</span></span></label></li>
           <li><label><input type="checkbox" id="e5"><span class="ct"><b>BUD → BCN flight, Sun 3 Jan</b> (Ryanair / Wizz / Vueling). <span class="by">book now</span></span></label></li>
-          <li><label><input type="checkbox" id="e6"><span class="ct"><b>Berlin → Prague EC train, 28 Dec</b> — Sparpreis on bahn.de. <span class="by">book now</span></span></label></li>
+          <li><label><input type="checkbox" id="e6" checked><span class="ct"><b>Berlin → Prague, 28 Dec</b> — RegioJet bus 11:00→15:30. <span class="by ok">booked ✓</span></span></label></li>
           <li><label><input type="checkbox" id="e7"><span class="ct"><b>Sagrada Família + Park Güell, Mon 4 Jan</b> — timed tickets. <span class="by">book now</span></span></label></li>
           <li><label><input type="checkbox" id="e8"><span class="ct"><b>Reichstag dome slot, Sun 27 Dec</b> — free registration. <span class="by">book now</span></span></label></li>
           <li><label><input type="checkbox" id="e9"><span class="ct"><b>Vienna NYE</b> — club ticket and/or dinner for 31 Dec. <span class="by">book now</span></span></label></li>
